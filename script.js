@@ -1,5 +1,5 @@
 const projects = [
-  { page: 8, category: "key-visuals", categoryLabel: "Key visual", title: { en: "Poetry in a frame", ar: "قصيدة في لقطة" }, description: { en: "A theatrical visual language built around sound, light and a singular live moment.", ar: "لغة بصرية مسرحية مبنية على الصوت والضوء ولحظة حية واحدة." } },
+  { page: 8, images: ["assets/pages/page-08.jpg", "assets/projects/music-commission.png"], category: "key-visuals", categoryLabel: "Key visual", title: { en: "Poetry in a frame", ar: "قصيدة في لقطة" }, description: { en: "A theatrical visual language built around sound, light and a singular live moment.", ar: "لغة بصرية مسرحية مبنية على الصوت والضوء ولحظة حية واحدة." } },
   { page: 9, category: "key-visuals", categoryLabel: "Key visual", title: { en: "Campaign in context", ar: "الحملة داخل السياق" }, description: { en: "A visual system shown in the real world, designed to hold attention beyond the screen.", ar: "نظام بصري يظهر في العالم الحقيقي ويصنع حضوراً يتجاوز الشاشة." } },
   { page: 10, category: "key-visuals", categoryLabel: "Key visual", title: { en: "A new point of view", ar: "زاوية نظر جديدة" }, description: { en: "A confident hero composition that turns a message into a scene people want to enter.", ar: "تكوين رئيسي واثق يحول الرسالة إلى مشهد يريد الناس الدخول إليه." } },
   { page: 11, category: "key-visuals", categoryLabel: "Key visual", title: { en: "The idea, outdoors", ar: "الفكرة في الشارع" }, description: { en: "From a key visual to a believable placement — the concept keeps its character at scale.", ar: "من الـKey Visual إلى تطبيق واقعي يحافظ على شخصية الفكرة في أي حجم." } },
@@ -41,9 +41,9 @@ const projects = [
   { page: 54, category: "motion", categoryLabel: "Commercial video", title: { en: "A city in motion", ar: "مدينة تتحرك" }, description: { en: "A motion campaign that gives a destination the energy of a living, breathing system.", ar: "حملة موشن تمنح الوجهة طاقة نظام حي ومتحرك." } },
   { page: 55, category: "motion", categoryLabel: "Commercial video", title: { en: "Real head, real story", ar: "وجه حقيقي وقصة حقيقية" }, description: { en: "A clean visual treatment for a human-led story with a strong graphic spine.", ar: "معالجة بصرية بسيطة لقصة إنسانية مدعومة بعمود جرافيكي واضح." } },
   { page: 56, category: "motion", categoryLabel: "Commercial video", title: { en: "Make every frame count", ar: "كل فريم له قيمة" }, description: { en: "A fast, content-rich campaign language designed for a video-first rollout.", ar: "لغة حملة سريعة وغنية بالمحتوى مصممة لإطلاق فيديو أولاً." } },
-  { page: 58, category: "motion", categoryLabel: "AI video", title: { en: "Storyboard the impossible", ar: "ستوري بورد للمستحيل" }, description: { en: "AI-assisted visual development that turns a product thought into a cinematic sequence.", ar: "تطوير بصري بمساعدة AI يحول فكرة المنتج إلى تسلسل سينمائي." } },
-  { page: 59, category: "motion", categoryLabel: "AI video", title: { en: "From frame to flavour", ar: "من الفريم إلى الإحساس" }, description: { en: "A storyboard system exploring texture, appetite and pacing before production begins.", ar: "نظام ستوري بورد يستكشف الخامة والشهية والإيقاع قبل بدء الإنتاج." } },
-  { page: 60, category: "motion", categoryLabel: "AI video", title: { en: "A new kind of hero", ar: "بطل بصري جديد" }, description: { en: "An AI video concept with a recognisable character, a strong world and a crisp visual hook.", ar: "مفهوم فيديو بالـAI بشخصية واضحة وعالم قوي وHook بصري مباشر." } },
+  { page: 58, video: "assets/videos/pepsi-storyboard.mp4", category: "motion", categoryLabel: "AI video", title: { en: "Storyboard the impossible", ar: "ستوري بورد للمستحيل" }, description: { en: "AI-assisted visual development that turns a product thought into a cinematic sequence.", ar: "تطوير بصري بمساعدة AI يحول فكرة المنتج إلى تسلسل سينمائي." } },
+  { page: 59, video: "assets/videos/from-frame-to-flavour.mp4", category: "motion", categoryLabel: "AI video", title: { en: "From frame to flavour", ar: "من الفريم إلى الإحساس" }, description: { en: "A storyboard system exploring texture, appetite and pacing before production begins.", ar: "نظام ستوري بورد يستكشف الخامة والشهية والإيقاع قبل بدء الإنتاج." } },
+  { page: 60, video: "assets/videos/nymar-ai-hero.mp4", category: "motion", categoryLabel: "AI video", title: { en: "A new kind of hero", ar: "بطل بصري جديد" }, description: { en: "An AI video concept with a recognisable character, a strong world and a crisp visual hook.", ar: "مفهوم فيديو بالـAI بشخصية واضحة وعالم قوي وHook بصري مباشر." } },
   { page: 61, category: "motion", categoryLabel: "AI video", title: { en: "The product in its world", ar: "المنتج داخل عالمه" }, description: { en: "A cinematic product moment made to feel tactile, bright and full of possibility.", ar: "لحظة سينمائية للمنتج تبدو ملموسة ومضيئة ومليئة بالإمكانيات." } },
   { page: 63, category: "branding", categoryLabel: "Visual collection", title: { en: "Character as a system", ar: "الشخصية كنظام" }, description: { en: "A visual collection exploring costume, character and world-building through a unified lens.", ar: "مجموعة بصرية تستكشف الأزياء والشخصية وبناء العالم من خلال عدسة موحدة." } },
   { page: 64, category: "motion", categoryLabel: "Visual collection", title: { en: "Culture, remixed", ar: "الثقافة بإيقاع جديد" }, description: { en: "A playful generative direction that brings a familiar public figure into a surreal world.", ar: "اتجاه توليدي مرح يضع شخصية عامة مألوفة داخل عالم سريالي." } }
@@ -69,11 +69,14 @@ const translations = {
 let language = "en";
 let visibleProjects = [...projects];
 let activeProjectIndex = 0;
+let cardImageTimers = [];
+let modalImageTimer = 0;
 
 const grid = document.querySelector("#project-grid");
 const count = document.querySelector("#work-count");
 const modal = document.querySelector("#project-modal");
 const modalImage = document.querySelector("#modal-image");
+const modalVideo = document.querySelector("#modal-video");
 const modalCategory = document.querySelector("#modal-category");
 const modalTitle = document.querySelector("#modal-title");
 const modalDescription = document.querySelector("#modal-description");
@@ -85,18 +88,31 @@ const pad = (number) => String(number).padStart(2, "0");
 const getProjectText = (project, key) => project[key][language];
 
 function renderProjects(filter = "all") {
+  cardImageTimers.forEach((timer) => clearInterval(timer));
+  cardImageTimers = [];
   visibleProjects = filter === "all" ? [...projects] : projects.filter((project) => project.category === filter);
   count.textContent = visibleProjects.length;
   grid.innerHTML = visibleProjects.map((project, index) => `
     <article class="project-card" data-project-index="${index}" tabindex="0" role="button" aria-label="Open ${getProjectText(project, "title")}" style="animation-delay:${Math.min(index * 35, 520)}ms">
       <div class="project-card-media" data-page="${project.page}">
-        <img src="assets/pages/page-${pad(project.page)}.jpg" alt="${getProjectText(project, "title")}" loading="lazy" />
+        ${project.video ? `<video class="project-preview-video" src="${project.video}" poster="assets/pages/page-${pad(project.page)}.jpg" muted loop playsinline preload="metadata" ${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : "autoplay"} aria-label="${getProjectText(project, "title")}"></video>` : project.images ? `<div class="project-image-stack">${project.images.map((source, imageIndex) => `<img class="project-cycle-image ${imageIndex === 0 ? "is-active" : ""}" src="${source}" alt="${getProjectText(project, "title")}" loading="lazy" />`).join("")}</div>` : `<img src="assets/pages/page-${pad(project.page)}.jpg" alt="${getProjectText(project, "title")}" loading="lazy" />`}
         <span class="project-index">${pad(index + 1)} / ${pad(visibleProjects.length)}</span>
         <span class="project-hover">↗</span>
       </div>
       <div class="project-card-body"><span class="project-category">${project.categoryLabel}</span><h3>${getProjectText(project, "title")}</h3><p>${getProjectText(project, "description")}</p></div>
     </article>
   `).join("");
+
+  grid.querySelectorAll(".project-image-stack").forEach((stack) => {
+    const slides = [...stack.querySelectorAll(".project-cycle-image")];
+    if (slides.length < 2) return;
+    let active = 0;
+    cardImageTimers.push(setInterval(() => {
+      slides[active].classList.remove("is-active");
+      active = (active + 1) % slides.length;
+      slides[active].classList.add("is-active");
+    }, 4200));
+  });
 
   grid.querySelectorAll(".project-card").forEach((card) => {
     const open = () => openModal(Number(card.dataset.projectIndex));
@@ -108,8 +124,26 @@ function renderProjects(filter = "all") {
 function updateModal() {
   const project = visibleProjects[activeProjectIndex];
   if (!project) return;
-  modalImage.src = `assets/pages/page-${pad(project.page)}.jpg`;
-  modalImage.alt = getProjectText(project, "title");
+  clearInterval(modalImageTimer);
+  if (project.video) {
+    modalVideo.src = project.video;
+    modalVideo.hidden = false;
+    modalImage.hidden = true;
+    modalVideo.load();
+  } else {
+    modalVideo.pause();
+    modalVideo.removeAttribute("src");
+    modalVideo.hidden = true;
+    modalImage.hidden = false;
+    const images = project.images || [`assets/pages/page-${pad(project.page)}.jpg`];
+    let activeImage = 0;
+    modalImage.src = images[activeImage];
+    modalImage.alt = getProjectText(project, "title");
+    if (images.length > 1) modalImageTimer = setInterval(() => {
+      activeImage = (activeImage + 1) % images.length;
+      modalImage.src = images[activeImage];
+    }, 4200);
+  }
   modalCategory.textContent = project.categoryLabel;
   modalTitle.innerHTML = getProjectText(project, "title");
   modalDescription.textContent = getProjectText(project, "description");
@@ -129,6 +163,8 @@ function closeModal() {
   modal.classList.remove("is-open");
   modal.setAttribute("aria-hidden", "true");
   document.body.classList.remove("modal-open");
+  modalVideo.pause();
+  clearInterval(modalImageTimer);
 }
 
 function moveModal(direction) {

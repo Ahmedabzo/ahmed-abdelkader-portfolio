@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0e141c" />
+    <meta name="description" content="Browse the complete 65-page portfolio of Ahmed Abdelkader." />
+    <title>Full Portfolio — Ahmed Abdelkader</title>
+    <link rel="stylesheet" href="styles.css?v=full-portfolio-1" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <div class="cursor-glow" aria-hidden="true"></div>
+    <div class="orb orb-one" aria-hidden="true"></div>
+    <div class="orb orb-two" aria-hidden="true"></div>
+
+    <header class="site-header" id="top">
+      <a class="brand" href="index.html" aria-label="Ahmed Abdelkader home">
+        <span class="brand-copy"><strong>Ahmed</strong><span>Abdelkader</span></span>
+      </a>
+      <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
+        <a href="index.html#work">Selected work</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+        <a class="nav-full-link" href="portfolio.html" aria-current="page">Full portfolio <span aria-hidden="true">↗</span></a>
+      </nav>
+      <div class="header-actions">
+        <a class="full-portfolio-compact" href="portfolio.html" aria-current="page">Full portfolio <span aria-hidden="true">↗</span></a>
+        <a class="portal-link" href="index.html#client-portal"><span class="status-dot"></span><span>Client portal</span></a>
+        <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="primary-nav" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </header>
+
+    <main class="portfolio-page">
+      <section class="portfolio-intro" aria-labelledby="portfolio-title">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span><span>THE COMPLETE ARCHIVE · 65 PAGES</span></p>
+          <h1 id="portfolio-title">Full <em>portfolio.</em></h1>
+        </div>
+        <p class="portfolio-intro-copy">Browse the complete portfolio, one original 16:9 slide at a time.</p>
+      </section>
+
+      <section class="full-portfolio-viewer" aria-label="Full portfolio slides">
+        <div class="full-slide-frame">
+          <img class="full-slide-image" id="full-slide-image" src="assets/pages/page-01.jpg" alt="Portfolio page 1 of 65" fetchpriority="high" />
+          <span class="full-slide-count" id="full-slide-count" aria-live="polite">01 / 65</span>
+        </div>
+        <div class="portfolio-controls">
+          <button class="portfolio-nav-button" id="portfolio-prev" type="button" aria-label="Previous page"><span aria-hidden="true">←</span> Previous</button>
+          <input class="portfolio-scrubber" id="portfolio-scrubber" type="range" min="1" max="65" value="1" aria-label="Choose portfolio page" />
+          <button class="portfolio-nav-button" id="portfolio-next" type="button" aria-label="Next page">Next <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <div class="portfolio-link-row">
+        <a href="index.html#work">← Back to selected work</a>
+        <a href="index.html#contact">Start a project ↗</a>
+      </div>
+    </main>
+
+    <footer class="site-footer portfolio-footer">
+      <div class="footer-top"><a class="brand" href="index.html" aria-label="Ahmed Abdelkader home"><span class="brand-copy"><strong>Ahmed</strong><span>Abdelkader</span></span></a><p>Good ideas deserve a strong visual life.</p><a class="back-top" href="#top">Back to top <span>↑</span></a></div>
+      <div class="footer-bottom"><span>© 2026 Ahmed Abdelkader</span><span>Creative direction · Design · AI</span><span>Built for the next brief.</span></div>
+    </footer>
+    <script src="portfolio.js?v=full-portfolio-1"></script>
+  </body>
+</html>
