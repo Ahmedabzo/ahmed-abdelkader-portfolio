@@ -5,11 +5,12 @@ const scrubber = document.querySelector("#portfolio-scrubber");
 const previousButton = document.querySelector("#portfolio-prev");
 const nextButton = document.querySelector("#portfolio-next");
 const pad = (number) => String(number).padStart(2, "0");
+const pageImageSource = (page) => page === 23 ? "assets/pages/page-23-replacement.jpg" : `assets/pages/page-${pad(page)}.jpg`;
 let currentPage = 1;
 
 function preloadPage(page) {
   const image = new Image();
-  image.src = `assets/pages/page-${pad(page)}.jpg`;
+  image.src = pageImageSource(page);
 }
 
 function showPage(page) {
@@ -19,7 +20,7 @@ function showPage(page) {
   scrubber.value = currentPage;
   slideImage.classList.add("is-changing");
   slideImage.onload = () => slideImage.classList.remove("is-changing");
-  slideImage.src = `assets/pages/page-${pad(currentPage)}.jpg`;
+  slideImage.src = pageImageSource(currentPage);
   preloadPage((currentPage % totalPages) + 1);
   preloadPage(((currentPage - 2 + totalPages) % totalPages) + 1);
 }
