@@ -89,7 +89,7 @@ function renderProjects(filter = "all") {
   count.textContent = visibleProjects.length;
   grid.innerHTML = visibleProjects.map((project, index) => `
     <article class="project-card" data-project-index="${index}" tabindex="0" role="button" aria-label="Open ${getProjectText(project, "title")}" style="animation-delay:${Math.min(index * 35, 520)}ms">
-      <div class="project-card-media">
+      <div class="project-card-media" data-page="${project.page}">
         <img src="assets/pages/page-${pad(project.page)}.jpg" alt="${getProjectText(project, "title")}" loading="lazy" />
         <span class="project-index">${pad(index + 1)} / ${pad(visibleProjects.length)}</span>
         <span class="project-hover">↗</span>
@@ -227,3 +227,23 @@ portalForm.addEventListener("submit", async (event) => {
 });
 
 renderProjects();
+
+const cursorGlow = document.querySelector(".cursor-glow");
+const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (cursorGlow && finePointer && !reducedMotion) {
+  let pointerX = 0;
+  let pointerY = 0;
+  let pointerFrame = 0;
+  window.addEventListener("pointermove", (event) => {
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    if (pointerFrame) return;
+    pointerFrame = window.requestAnimationFrame(() => {
+      cursorGlow.style.transform = `translate3d(${pointerX}px, ${pointerY}px, 0) translate(-50%, -50%)`;
+      cursorGlow.classList.add("is-active");
+      pointerFrame = 0;
+    });
+  }, { passive: true });
+  document.documentElement.addEventListener("pointerleave", () => cursorGlow.classList.remove("is-active"));
+}
