@@ -38,13 +38,13 @@ const projects = [
   { page: 50, category: "campaigns", categoryLabel: "Report design", title: { en: "The annual outlook", ar: "نظرة العام" }, description: { en: "A clear, high-contrast cover system for a report made to be shared.", ar: "نظام غلاف واضح وعالي التباين لتقرير مصمم للمشاركة." } },
   { page: 51, category: "branding", categoryLabel: "Art direction", title: { en: "Directions 2026", ar: "اتجاهات 2026" }, description: { en: "A premium direction system where geometry, light and a sharp palette set the tone.", ar: "نظام اتجاه فاخر تتولى فيه الهندسة والضوء ولوحة الألوان تحديد النبرة." } },
   { page: 52, category: "branding", categoryLabel: "Brand identity", title: { en: "A digital brand language", ar: "لغة علامة رقمية" }, description: { en: "A flexible digital identity built from rhythm, modular surfaces and confident type.", ar: "هوية رقمية مرنة مبنية على الإيقاع والأسطح المعيارية والكتابة الواثقة." } },
-  { page: 54, category: "motion", categoryLabel: "Commercial video", title: { en: "A city in motion", ar: "مدينة تتحرك" }, description: { en: "A motion campaign that gives a destination the energy of a living, breathing system.", ar: "حملة موشن تمنح الوجهة طاقة نظام حي ومتحرك." } },
-  { page: 55, category: "motion", categoryLabel: "Commercial video", title: { en: "Real head, real story", ar: "وجه حقيقي وقصة حقيقية" }, description: { en: "A clean visual treatment for a human-led story with a strong graphic spine.", ar: "معالجة بصرية بسيطة لقصة إنسانية مدعومة بعمود جرافيكي واضح." } },
+  { page: 54, videos: ["assets/videos/dama-branding-final.mp4", "assets/videos/manchet-vo-mockup.mp4", "assets/videos/lhamim-video-calendar.mp4"], category: "motion", categoryLabel: "Commercial video", title: { en: "A city in motion", ar: "مدينة تتحرك" }, description: { en: "A motion campaign that gives a destination the energy of a living, breathing system.", ar: "حملة موشن تمنح الوجهة طاقة نظام حي ومتحرك." } },
+  { page: 55, video: "assets/videos/real-head-real-story.mp4", category: "motion", categoryLabel: "Commercial video", title: { en: "Real head, real story", ar: "وجه حقيقي وقصة حقيقية" }, description: { en: "A clean visual treatment for a human-led story with a strong graphic spine.", ar: "معالجة بصرية بسيطة لقصة إنسانية مدعومة بعمود جرافيكي واضح." } },
   { page: 56, category: "motion", categoryLabel: "Commercial video", title: { en: "Make every frame count", ar: "كل فريم له قيمة" }, description: { en: "A fast, content-rich campaign language designed for a video-first rollout.", ar: "لغة حملة سريعة وغنية بالمحتوى مصممة لإطلاق فيديو أولاً." } },
   { page: 58, video: "assets/videos/pepsi-storyboard.mp4", category: "motion", categoryLabel: "AI video", title: { en: "Storyboard the impossible", ar: "ستوري بورد للمستحيل" }, description: { en: "AI-assisted visual development that turns a product thought into a cinematic sequence.", ar: "تطوير بصري بمساعدة AI يحول فكرة المنتج إلى تسلسل سينمائي." } },
   { page: 59, video: "assets/videos/from-frame-to-flavour.mp4", category: "motion", categoryLabel: "AI video", title: { en: "From frame to flavour", ar: "من الفريم إلى الإحساس" }, description: { en: "A storyboard system exploring texture, appetite and pacing before production begins.", ar: "نظام ستوري بورد يستكشف الخامة والشهية والإيقاع قبل بدء الإنتاج." } },
   { page: 60, video: "assets/videos/nymar-ai-hero.mp4", category: "motion", categoryLabel: "AI video", title: { en: "A new kind of hero", ar: "بطل بصري جديد" }, description: { en: "An AI video concept with a recognisable character, a strong world and a crisp visual hook.", ar: "مفهوم فيديو بالـAI بشخصية واضحة وعالم قوي وHook بصري مباشر." } },
-  { page: 61, category: "motion", categoryLabel: "AI video", title: { en: "The product in its world", ar: "المنتج داخل عالمه" }, description: { en: "A cinematic product moment made to feel tactile, bright and full of possibility.", ar: "لحظة سينمائية للمنتج تبدو ملموسة ومضيئة ومليئة بالإمكانيات." } },
+  { page: 61, video: "assets/videos/the-product-in-its-world.mp4", category: "motion", categoryLabel: "AI video", title: { en: "The product in its world", ar: "المنتج داخل عالمه" }, description: { en: "A cinematic product moment made to feel tactile, bright and full of possibility.", ar: "لحظة سينمائية للمنتج تبدو ملموسة ومضيئة ومليئة بالإمكانيات." } },
   { page: 63, category: "branding", categoryLabel: "Visual collection", title: { en: "Character as a system", ar: "الشخصية كنظام" }, description: { en: "A visual collection exploring costume, character and world-building through a unified lens.", ar: "مجموعة بصرية تستكشف الأزياء والشخصية وبناء العالم من خلال عدسة موحدة." } },
   { page: 64, category: "motion", categoryLabel: "Visual collection", title: { en: "Culture, remixed", ar: "الثقافة بإيقاع جديد" }, description: { en: "A playful generative direction that brings a familiar public figure into a surreal world.", ar: "اتجاه توليدي مرح يضع شخصية عامة مألوفة داخل عالم سريالي." } }
 ];
@@ -71,12 +71,14 @@ let visibleProjects = [...projects];
 let activeProjectIndex = 0;
 let cardImageTimers = [];
 let modalImageTimer = 0;
+let activeModalVideoIndex = 0;
 
 const grid = document.querySelector("#project-grid");
 const count = document.querySelector("#work-count");
 const modal = document.querySelector("#project-modal");
 const modalImage = document.querySelector("#modal-image");
 const modalVideo = document.querySelector("#modal-video");
+const modalVideoSequence = document.querySelector("#modal-video-sequence");
 const modalCategory = document.querySelector("#modal-category");
 const modalTitle = document.querySelector("#modal-title");
 const modalDescription = document.querySelector("#modal-description");
@@ -86,6 +88,7 @@ const toast = document.querySelector("#toast");
 
 const pad = (number) => String(number).padStart(2, "0");
 const getProjectText = (project, key) => project[key][language];
+const getProjectVideos = (project) => project.videos || (project.video ? [project.video] : []);
 
 function renderProjects(filter = "all") {
   cardImageTimers.forEach((timer) => clearInterval(timer));
@@ -95,7 +98,7 @@ function renderProjects(filter = "all") {
   grid.innerHTML = visibleProjects.map((project, index) => `
     <article class="project-card" data-project-index="${index}" tabindex="0" role="button" aria-label="Open ${getProjectText(project, "title")}" style="animation-delay:${Math.min(index * 35, 520)}ms">
       <div class="project-card-media" data-page="${project.page}">
-        ${project.video ? `<video class="project-preview-video" src="${project.video}" poster="assets/pages/page-${pad(project.page)}.jpg" muted loop playsinline preload="metadata" ${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : "autoplay"} aria-label="${getProjectText(project, "title")}"></video>` : project.images ? `<div class="project-image-stack">${project.images.map((source, imageIndex) => `<img class="project-cycle-image ${imageIndex === 0 ? "is-active" : ""}" src="${source}" alt="${getProjectText(project, "title")}" loading="lazy" />`).join("")}</div>` : `<img src="assets/pages/page-${pad(project.page)}.jpg" alt="${getProjectText(project, "title")}" loading="lazy" />`}
+        ${getProjectVideos(project).length ? `<video class="project-preview-video" src="${getProjectVideos(project)[0]}" poster="assets/pages/page-${pad(project.page)}.jpg" muted loop playsinline preload="metadata" ${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : "autoplay"} aria-label="${getProjectText(project, "title")}"></video>` : project.images ? `<div class="project-image-stack">${project.images.map((source, imageIndex) => `<img class="project-cycle-image ${imageIndex === 0 ? "is-active" : ""}" src="${source}" alt="${getProjectText(project, "title")}" loading="lazy" />`).join("")}</div>` : `<img src="assets/pages/page-${pad(project.page)}.jpg" alt="${getProjectText(project, "title")}" loading="lazy" />`}
         <span class="project-index">${pad(index + 1)} / ${pad(visibleProjects.length)}</span>
         <span class="project-hover">↗</span>
       </div>
@@ -125,15 +128,21 @@ function updateModal() {
   const project = visibleProjects[activeProjectIndex];
   if (!project) return;
   clearInterval(modalImageTimer);
-  if (project.video) {
-    modalVideo.src = project.video;
+  const videos = getProjectVideos(project);
+  activeModalVideoIndex = 0;
+  if (videos.length) {
+    modalVideo.src = videos[0];
     modalVideo.hidden = false;
     modalImage.hidden = true;
     modalVideo.load();
+    modalVideoSequence.hidden = videos.length < 2;
+    modalVideoSequence.textContent = videos.length > 1 ? `${pad(1)} / ${pad(videos.length)}` : "";
   } else {
     modalVideo.pause();
     modalVideo.removeAttribute("src");
     modalVideo.hidden = true;
+    modalVideoSequence.hidden = true;
+    modalVideoSequence.textContent = "";
     modalImage.hidden = false;
     const images = project.images || [`assets/pages/page-${pad(project.page)}.jpg`];
     let activeImage = 0;
@@ -151,12 +160,24 @@ function updateModal() {
   modalProgress.style.width = `${((activeProjectIndex + 1) / visibleProjects.length) * 100}%`;
 }
 
+modalVideo.addEventListener("ended", () => {
+  const project = visibleProjects[activeProjectIndex];
+  const videos = project ? getProjectVideos(project) : [];
+  if (activeModalVideoIndex >= videos.length - 1) return;
+  activeModalVideoIndex += 1;
+  modalVideo.src = videos[activeModalVideoIndex];
+  modalVideo.load();
+  modalVideoSequence.textContent = `${pad(activeModalVideoIndex + 1)} / ${pad(videos.length)}`;
+  modalVideo.play().catch(() => {});
+});
+
 function openModal(index) {
   activeProjectIndex = index;
   updateModal();
   modal.classList.add("is-open");
   modal.setAttribute("aria-hidden", "false");
   document.body.classList.add("modal-open");
+  if (getProjectVideos(visibleProjects[index]).length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) modalVideo.play().catch(() => {});
 }
 
 function closeModal() {
