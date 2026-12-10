@@ -59,19 +59,37 @@ if (cursorGlow && finePointer && !reducedMotion) {
   const interactiveSelector = "a, button, [role='button'], input, select, textarea";
   let pointerX = 0;
   let pointerY = 0;
+  let cursorX = 0;
+  let cursorY = 0;
   let pointerFrame = 0;
   let clickTimer = 0;
+  let hasPointerPosition = false;
+  const moveRing = () => {
+    const deltaX = pointerX - cursorX;
+    const deltaY = pointerY - cursorY;
+    cursorX += deltaX * .18;
+    cursorY += deltaY * .18;
+    cursorGlow.style.transform = `translate3d(${cursorX}px, ${cursorY}px, 0) translate(-50%, -50%)`;
+    cursorGlow.classList.add("is-active");
+    if (Math.abs(deltaX) > .25 || Math.abs(deltaY) > .25) pointerFrame = requestAnimationFrame(moveRing);
+    else {
+      cursorX = pointerX;
+      cursorY = pointerY;
+      cursorGlow.style.transform = `translate3d(${cursorX}px, ${cursorY}px, 0) translate(-50%, -50%)`;
+      pointerFrame = 0;
+    }
+  };
   window.addEventListener("pointermove", (event) => {
     pointerX = event.clientX;
     pointerY = event.clientY;
+    if (!hasPointerPosition) {
+      cursorX = pointerX;
+      cursorY = pointerY;
+      hasPointerPosition = true;
+    }
     const overControl = event.target instanceof Element && event.target.closest(interactiveSelector);
     cursorGlow.classList.toggle("is-over-control", Boolean(overControl));
-    if (pointerFrame) return;
-    pointerFrame = requestAnimationFrame(() => {
-      cursorGlow.style.transform = `translate3d(${pointerX}px, ${pointerY}px, 0) translate(-50%, -50%)`;
-      cursorGlow.classList.add("is-active");
-      pointerFrame = 0;
-    });
+    if (!pointerFrame) pointerFrame = requestAnimationFrame(moveRing);
   }, { passive: true });
   window.addEventListener("pointerdown", (event) => {
     if (event.button !== 0 || !(event.target instanceof Element) || !event.target.closest(interactiveSelector)) return;
@@ -79,7 +97,7 @@ if (cursorGlow && finePointer && !reducedMotion) {
     void cursorGlow.offsetWidth;
     cursorGlow.classList.add("is-clicking");
     window.clearTimeout(clickTimer);
-    clickTimer = window.setTimeout(() => cursorGlow.classList.remove("is-clicking"), 620);
+    clickTimer = window.setTimeout(() => cursorGlow.classList.remove("is-clicking"), 780);
   });
   document.documentElement.addEventListener("pointerleave", () => cursorGlow.classList.remove("is-active", "is-over-control", "is-clicking"));
 }
