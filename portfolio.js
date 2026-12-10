@@ -53,11 +53,33 @@ primaryNav.querySelectorAll("a").forEach((link) => link.addEventListener("click"
 }));
 
 const cursorGlow = document.querySelector(".cursor-glow");
-if (!matchMedia("(pointer: coarse)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (cursorGlow && finePointer && !reducedMotion) {
+  const interactiveSelector = "a, button, [role='button'], input, select, textarea";
+  let pointerX = 0;
+  let pointerY = 0;
+  let pointerFrame = 0;
+  let clickTimer = 0;
   window.addEventListener("pointermove", (event) => {
-    cursorGlow.style.left = `${event.clientX}px`;
-    cursorGlow.style.top = `${event.clientY}px`;
-    cursorGlow.classList.add("is-active");
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    const overControl = event.target instanceof Element && event.target.closest(interactiveSelector);
+    cursorGlow.classList.toggle("is-over-control", Boolean(overControl));
+    if (pointerFrame) return;
+    pointerFrame = requestAnimationFrame(() => {
+      cursorGlow.style.transform = `translate3d(${pointerX}px, ${pointerY}px, 0) translate(-50%, -50%)`;
+      cursorGlow.classList.add("is-active");
+      pointerFrame = 0;
+    });
   }, { passive: true });
-  document.addEventListener("pointerleave", () => cursorGlow.classList.remove("is-active"));
+  window.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0 || !(event.target instanceof Element) || !event.target.closest(interactiveSelector)) return;
+    cursorGlow.classList.remove("is-clicking");
+    void cursorGlow.offsetWidth;
+    cursorGlow.classList.add("is-clicking");
+    window.clearTimeout(clickTimer);
+    clickTimer = window.setTimeout(() => cursorGlow.classList.remove("is-clicking"), 620);
+  });
+  document.documentElement.addEventListener("pointerleave", () => cursorGlow.classList.remove("is-active", "is-over-control", "is-clicking"));
 }
