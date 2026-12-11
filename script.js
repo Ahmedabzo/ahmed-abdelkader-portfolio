@@ -242,9 +242,38 @@ navLinks.querySelectorAll("a").forEach((link) => link.addEventListener("click", 
 }));
 
 const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add("is-visible"); revealObserver.unobserve(entry.target); } });
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add("is-visible");
+    if (entry.target.matches(".about-facts")) animateFactCounters(entry.target);
+    revealObserver.unobserve(entry.target);
+  });
 }, { threshold: .12 });
 document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+
+function animateFactCounters(container) {
+  const counters = container.querySelectorAll(".fact-number[data-count]");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  counters.forEach((counter) => {
+    const target = Number(counter.dataset.count);
+    const suffix = counter.dataset.suffix || "";
+    const render = (value) => { counter.textContent = `+${value}${suffix}`; };
+    if (reducedMotion) {
+      render(target);
+      return;
+    }
+    const duration = 1450;
+    const start = performance.now();
+    const tick = (now) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 4);
+      render(Math.round(target * eased));
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+    render(0);
+    requestAnimationFrame(tick);
+  });
+}
 
 document.querySelectorAll("[data-tilt]").forEach((element) => {
   element.addEventListener("pointermove", (event) => {
