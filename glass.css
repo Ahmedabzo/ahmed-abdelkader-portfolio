@@ -1,0 +1,193 @@
+/* Smoked glass — surface, rim and accent treatments shared by both pages. */
+:root {
+  color-scheme: dark;
+  --bg: #0a141a;
+  --ink: #f5f6f0;
+  --soft: #dce1de;
+  --muted: #bbc7c9;
+  --warm-2: #ffae7d;
+  --glass: linear-gradient(124deg, rgb(219 240 243 / 12%), transparent 40%, rgb(231 153 103 / 7%)), rgb(16 31 37 / 68%);
+  --glass-rim: rgb(214 237 237 / 24%);
+  --glass-edge: inset 0 1px 0 rgb(251 255 249 / 26%), inset 1px 0 0 rgb(212 247 245 / 9%);
+  --glass-depth: 0 16px 42px -24px rgb(0 0 0 / 80%);
+  --glass-radius: clamp(18px, 2vw, 30px);
+}
+body { background: var(--bg); isolation: isolate; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 5% 16%, #294d54 0%, transparent 47%),
+    radial-gradient(ellipse at 91% 70%, #4b322b 0%, transparent 42%),
+    linear-gradient(132deg, #172d37, #0a151c 52%, #18272a);
+}
+.orb { display: none; }
+.noise { opacity: .03; }
+
+.site-header {
+  margin-top: 12px;
+  min-height: 62px;
+  border-radius: 25px;
+  border-color: var(--glass-rim);
+  background: linear-gradient(116deg, rgb(212 242 244 / 12%), transparent 39%, rgb(255 188 147 / 9%)), rgb(13 26 32 / 86%);
+  box-shadow: var(--glass-edge), var(--glass-depth);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: blur(22px) saturate(140%);
+}
+.site-header::after { inset-inline: 8%; opacity: .65; }
+.brand-copy { color: #e2e9e7; letter-spacing: .12em; }
+.nav-links { gap: 2px; }
+.nav-links a { color: var(--soft); border-color: transparent; background: transparent; box-shadow: none; }
+.nav-links .nav-full-link, .full-portfolio-compact, .menu-toggle,
+.button-ghost, .portfolio-nav-button, .social-links a, .round-button {
+  color: var(--ink);
+  background: linear-gradient(155deg, rgb(233 251 250 / 17%), rgb(185 219 221 / 4%) 65%), rgb(14 27 32 / 55%);
+  border-color: var(--glass-rim);
+  box-shadow: var(--glass-edge), 0 6px 20px -12px #000;
+}
+.button-primary, .portal-link, .filter-button.active {
+  color: #fff9f2;
+  background: linear-gradient(125deg, rgb(255 189 141 / 25%), rgb(112 60 42 / 36%)), rgb(62 39 32 / 80%);
+  border-color: rgb(255 197 157 / 56%);
+  box-shadow: inset 0 1px 0 rgb(255 228 204 / 42%), inset 0 -1px 0 rgb(255 153 94 / 15%), 0 7px 19px -12px #000;
+}
+.button-arrow { color: #fff2df; }
+:where(a,button,[role=button],input,textarea,select):focus-visible { outline: 2px solid #ffc49b; outline-offset: 3px; }
+
+.hero {
+  width: calc(100% - 32px);
+  border-radius: var(--glass-radius);
+  border-color: rgb(215 242 242 / 39%);
+  box-shadow: var(--glass-depth);
+}
+.hero::before {
+  inset: 4px;
+  border-radius: calc(var(--glass-radius) - 4px);
+  border-color: rgb(232 248 245 / 16%);
+}
+.hero-art-overlay {
+  background:
+    linear-gradient(90deg, rgb(4 13 19 / 90%), rgb(9 22 27 / 54%) 46%, transparent 76%),
+    linear-gradient(0deg, rgb(7 18 22 / 84%), transparent 55%),
+    linear-gradient(124deg, rgb(123 208 208 / 15%), transparent 49%, rgb(220 140 87 / 18%));
+}
+.hero-art-frame img { filter: grayscale(1) contrast(1.06); opacity: .94; }
+.hero-copy { max-width: min(64%, 900px); }
+.hero-copy h1 { font-size: clamp(66px, 8.4vw, 146px); line-height: .85; letter-spacing: -.085em; }
+.hero-copy h1 > * { display: block; }
+.hero-copy h1 em { color: #ffb084; }
+.hero .eyebrow { color: #dce6e3; }
+.hero .hero-lede { color: #e0e6e4; }
+.float-card {
+  border-radius: 18px;
+  border-color: rgb(232 247 245 / 48%);
+  background: linear-gradient(135deg, rgb(245 255 255 / 20%), transparent 62%), rgb(19 34 40 / 66%);
+  box-shadow: var(--glass-edge), 0 14px 35px -12px #071318;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.float-label { color: #e3ebe7; }
+
+.client-slide, .fact-card, .project-card, .approach-card, .portal-shell, .contact-glass,
+.portal-form, .portfolio-controls, .full-slide-frame {
+  border: 1px solid var(--glass-rim);
+  border-radius: var(--glass-radius);
+  background: var(--glass);
+  box-shadow: var(--glass-edge), var(--glass-depth);
+}
+.client-slide { padding-bottom: 50px; }
+.client-logo-art { border-color: rgb(219 242 244 / 17%); border-radius: 16px; background: rgb(5 14 18 / 55%); }
+.slide-meta span, .capability-pills span {
+  color: var(--soft);
+  border-color: rgb(220 242 240 / 21%);
+  background: rgb(224 247 245 / 5%);
+}
+.marquee { margin-top: 22px; border-color: rgb(211 236 238 / 13%); background: rgb(8 18 25 / 40%); }
+.fact-card { border-radius: 19px; }
+.fact-card:nth-child(2), .fact-card:nth-child(3) { background: linear-gradient(140deg, rgb(255 192 148 / 10%), transparent 68%), rgb(18 30 35 / 66%); }
+.fact-number { font-variant-numeric: tabular-nums; }
+.work-toolbar { min-width: 0; }
+.filter-list {
+  max-width: 100%;
+  padding: 5px;
+  gap: 3px;
+  border: 1px solid var(--glass-rim);
+  border-radius: 24px;
+  background: rgb(11 25 32 / 70%);
+  box-shadow: var(--glass-edge);
+}
+.filter-button.active { transform: none; }
+.project-card { padding: clamp(6px, .75vw, 11px); }
+.project-card-media { border-radius: calc(var(--glass-radius) - 8px); }
+.project-card-body { background: transparent; }
+.project-card-body::after { width: 48px; background: linear-gradient(90deg, transparent, var(--warm-2)); }
+.project-category { color: #ffd1ae; }
+.project-index, .full-slide-count {
+  color: white;
+  border: 1px solid rgb(248 255 254 / 30%);
+  border-radius: 99px;
+  padding: 4px 10px;
+  background: rgb(8 21 26 / 77%);
+}
+.contact-glass-icon { border-radius: 50%; color: #ffc196; }
+.contact-glass-item:hover { background: rgb(225 245 246 / 5%); }
+.portal-form { background: linear-gradient(142deg, rgb(228 244 243 / 9%), transparent 55%), rgb(9 21 27 / 72%); }
+.portal-form label { font-size: 12px; color: #e0e9e8; }
+.portal-form input, .portal-form textarea, .portal-form select { font-size: 16px; background: rgb(4 14 20 / 50%); }
+.portal-form input::placeholder, .portal-form textarea::placeholder, .form-note { color: #aababc; }
+.portal-form select option { color: var(--ink); background: #18282e; }
+.modal-dialog { border-color: var(--glass-rim); background: rgb(18 32 39 / 96%); box-shadow: var(--glass-edge), var(--glass-depth); }
+.full-slide-frame { padding: clamp(5px, .8vw, 12px); }
+.full-slide-image { border-radius: calc(var(--glass-radius) - 8px); }
+.portfolio-controls { padding: 9px; border-radius: 30px; }
+.portfolio-footer { width: min(1440px, calc(100% - 36px)); margin: 0 auto; }
+section[id] { scroll-margin-top: 96px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-links a:hover, .button-ghost:hover, .portfolio-nav-button:hover, .social-links a:hover {
+    background: rgb(224 248 249 / 14%);
+    border-color: rgb(226 251 250 / 44%);
+  }
+  .project-card:hover, .fact-card:hover, .full-slide-frame:hover {
+    border-color: rgb(222 246 246 / 47%);
+    box-shadow: var(--glass-edge), 0 18px 46px -22px rgb(4 11 15 / 85%);
+  }
+}
+@media (min-width: 651px) and (max-width: 880px) {
+  .site-header .brand { min-width: 0; }
+  .nav-links { gap: 0; margin-right: 6px; }
+  .nav-links a { padding-inline: 8px; white-space: nowrap; }
+  .portal-link { padding-inline: 10px; }
+}
+@media (max-width: 650px) {
+  .site-header { margin-top: 8px; min-height: 55px; border-radius: 18px; }
+  .nav-links { gap: 2px; margin: 0; background: rgb(16 30 37 / 98%); }
+  .hero { width: calc(100% - 16px); padding-inline: 22px; }
+  .hero-copy { max-width: 100%; }
+  .hero-copy h1 { font-size: clamp(43px, 13.2vw, 76px); }
+  .hero-art-overlay {
+    background: linear-gradient(0deg, #07151b 1%, rgb(8 23 28 / 80%) 42%, rgb(10 23 28 / 5%) 84%),
+      linear-gradient(125deg, rgb(95 164 167 / 12%), transparent 68%, rgb(224 162 119 / 15%));
+  }
+  .hero .hero-actions { margin-bottom: 4px; }
+  .client-slide { padding-bottom: 44px; }
+  .work-toolbar { grid-template-columns: minmax(0, 1fr); }
+  .filter-list { flex-wrap: wrap; border-radius: 18px; }
+  .filter-button { min-height: 40px; padding: 8px 13px; }
+  .project-card-body { padding: 20px 13px 24px; }
+  .portfolio-controls { padding: 10px 12px; border-radius: 22px; }
+}
+@media (max-width: 385px) {
+  .header-actions .full-portfolio-compact { display: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .site-header, .float-card, .client-slide, .fact-card, .project-card,
+  .contact-glass, .portal-form, .portal-shell, .approach-card, .portfolio-controls, .modal-dialog {
+    background: #17272e;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
