@@ -98,7 +98,7 @@ function renderProjects(filter = "all") {
   grid.innerHTML = visibleProjects.map((project, index) => `
     <article class="project-card" data-project-index="${index}" tabindex="0" role="button" aria-label="Open ${getProjectText(project, "title")}" style="animation-delay:${Math.min(index * 35, 520)}ms">
       <div class="project-card-media" data-page="${project.page}">
-        ${getProjectVideos(project).length ? `<video class="project-preview-video" src="${getProjectVideos(project)[0]}" poster="assets/pages/page-${pad(project.page)}.jpg" muted loop playsinline preload="metadata" ${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : "autoplay"} aria-label="${getProjectText(project, "title")}"></video>` : project.images ? `<div class="project-image-stack">${project.images.map((source, imageIndex) => `<img class="project-cycle-image ${imageIndex === 0 ? "is-active" : ""}" src="${source}" alt="${getProjectText(project, "title")}" loading="lazy" />`).join("")}</div>` : `<img src="assets/pages/page-${pad(project.page)}.jpg" alt="${getProjectText(project, "title")}" loading="lazy" />`}
+        ${getProjectVideos(project).length ? `<video class="project-preview-video" src="${getProjectVideos(project)[0]}" muted loop playsinline preload="metadata" ${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : "autoplay"} aria-label="${getProjectText(project, "title")}"></video>` : project.images ? `<div class="project-image-stack">${project.images.map((source, imageIndex) => `<img class="project-cycle-image ${imageIndex === 0 ? "is-active" : ""}" src="${source}" alt="${getProjectText(project, "title")}" loading="lazy" />`).join("")}</div>` : `<img src="assets/pages/page-${pad(project.page)}.jpg" alt="${getProjectText(project, "title")}" loading="lazy" />`}
         <span class="project-index">${pad(index + 1)} / ${pad(visibleProjects.length)}</span>
         <span class="project-hover">↗</span>
       </div>
@@ -122,6 +122,13 @@ function renderProjects(filter = "all") {
     card.addEventListener("click", open);
     card.addEventListener("keydown", (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); } });
   });
+
+  grid.querySelectorAll(".project-preview-video").forEach((video) => {
+    const revealVideo = () => video.classList.add("is-ready");
+    video.addEventListener("loadeddata", revealVideo, { once: true });
+    video.addEventListener("playing", revealVideo, { once: true });
+    if (video.readyState >= 2) revealVideo();
+  });
 }
 
 function updateModal() {
@@ -131,6 +138,7 @@ function updateModal() {
   const videos = getProjectVideos(project);
   activeModalVideoIndex = 0;
   if (videos.length) {
+    modalVideo.classList.remove("is-ready");
     modalVideo.src = videos[0];
     modalVideo.hidden = false;
     modalImage.hidden = true;
@@ -165,11 +173,15 @@ modalVideo.addEventListener("ended", () => {
   const videos = project ? getProjectVideos(project) : [];
   if (activeModalVideoIndex >= videos.length - 1) return;
   activeModalVideoIndex += 1;
+  modalVideo.classList.remove("is-ready");
   modalVideo.src = videos[activeModalVideoIndex];
   modalVideo.load();
   modalVideoSequence.textContent = `${pad(activeModalVideoIndex + 1)} / ${pad(videos.length)}`;
   modalVideo.play().catch(() => {});
 });
+
+modalVideo.addEventListener("loadeddata", () => modalVideo.classList.add("is-ready"));
+modalVideo.addEventListener("playing", () => modalVideo.classList.add("is-ready"));
 
 function openModal(index) {
   activeProjectIndex = index;
@@ -212,9 +224,21 @@ document.querySelectorAll(".filter-button").forEach((button) => {
     document.querySelectorAll(".filter-button").forEach((item) => { item.classList.remove("active"); item.setAttribute("aria-selected", "false"); });
     button.classList.add("active");
     button.setAttribute("aria-selected", "true");
+    keepFilterVisible(button);
     renderProjects(button.dataset.filter);
   });
 });
+
+function keepFilterVisible(button) {
+  if (window.innerWidth > 650) return;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  button.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "nearest", inline: "center" });
+}
+
+window.addEventListener("resize", () => {
+  const activeFilter = document.querySelector(".filter-button.active");
+  if (activeFilter) keepFilterVisible(activeFilter);
+}, { passive: true });
 
 const languageToggle = document.querySelector("[data-language-toggle]");
 if (languageToggle) languageToggle.addEventListener("click", () => setLanguage(language === "en" ? "ar" : "en"));
