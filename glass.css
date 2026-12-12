@@ -38,7 +38,15 @@ body::before {
   backdrop-filter: blur(22px) saturate(140%);
 }
 .site-header::after { inset-inline: 8%; opacity: .65; }
-.brand-copy { color: #e2e9e7; letter-spacing: .12em; }
+.brand {
+  min-width: 0;
+  min-height: 40px;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+.brand svg { color: var(--warm-2); }
 .nav-links { gap: 2px; }
 .nav-links a { color: var(--soft); border-color: transparent; background: transparent; box-shadow: none; }
 .nav-links .nav-full-link, .full-portfolio-compact, .menu-toggle,
@@ -141,7 +149,39 @@ body::before {
 .portal-form select option { color: var(--ink); background: #18282e; }
 .modal-dialog { border-color: var(--glass-rim); background: rgb(18 32 39 / 96%); box-shadow: var(--glass-edge), var(--glass-depth); }
 .full-slide-frame { padding: clamp(5px, .8vw, 12px); }
-.full-slide-image { border-radius: calc(var(--glass-radius) - 8px); }
+.slide-stage {
+  display: grid;
+  overflow: hidden;
+  border-radius: calc(var(--glass-radius) - 8px);
+  background: #090909;
+}
+.full-slide-image { grid-area: 1 / 1; min-width: 0; }
+.full-slide-count { z-index: 1; }
+
+@keyframes slide-arrive {
+  from { opacity: 0; translate: 0 26px; scale: .985; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project-card:has(.project-card-media img) {
+    animation: slide-arrive .7s cubic-bezier(.22,.75,.2,1) backwards;
+  }
+  @supports (animation-timeline: view()) {
+    .project-card:has(.project-card-media img) {
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+      animation-duration: auto;
+      animation-delay: 0s !important;
+    }
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .project-card:has(.project-card-media img):hover { transform: translateY(-6px); }
+  .project-card:hover .project-card-media img { transform: scale(1.022); }
+  .project-image-stack .project-cycle-image {
+    transition: opacity 1s ease, transform 1s cubic-bezier(.22,.75,.2,1);
+  }
+}
 .portfolio-controls { padding: 9px; border-radius: 30px; }
 .portfolio-footer { width: min(1440px, calc(100% - 36px)); margin: 0 auto; }
 section[id] { scroll-margin-top: 96px; }

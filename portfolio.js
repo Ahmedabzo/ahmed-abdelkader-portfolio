@@ -1,5 +1,6 @@
 const totalPages = 65;
-const slideImage = document.querySelector("#full-slide-image");
+const stage = document.querySelector(".slide-stage");
+let slideImage = document.querySelector("#full-slide-image");
 const slideCount = document.querySelector("#full-slide-count");
 const scrubber = document.querySelector("#portfolio-scrubber");
 const previousButton = document.querySelector("#portfolio-prev");
@@ -7,20 +8,61 @@ const nextButton = document.querySelector("#portfolio-next");
 const pad = (number) => String(number).padStart(2, "0");
 const pageImageSource = (page) => page === 23 ? "assets/pages/page-23-replacement.jpg" : `assets/pages/page-${pad(page)}.jpg`;
 let currentPage = 1;
+let displayedPage = 1;
+let requestId = 0;
 
 function preloadPage(page) {
   const image = new Image();
   image.src = pageImageSource(page);
 }
 
-function showPage(page) {
-  currentPage = ((page - 1 + totalPages) % totalPages) + 1;
-  slideImage.alt = `Portfolio page ${currentPage} of ${totalPages}`;
+function updateControls() {
   slideCount.textContent = `${pad(currentPage)} / ${pad(totalPages)}`;
   scrubber.value = currentPage;
-  slideImage.classList.add("is-changing");
-  slideImage.onload = () => slideImage.classList.remove("is-changing");
-  slideImage.src = pageImageSource(currentPage);
+}
+
+async function showPage(page) {
+  const request = ++requestId;
+  const direction = Math.sign(page - currentPage);
+  currentPage = ((page - 1 + totalPages) % totalPages) + 1;
+  updateControls();
+  if (currentPage === displayedPage) return;
+
+  const next = new Image();
+  next.src = pageImageSource(currentPage);
+  next.alt = `Portfolio page ${currentPage} of ${totalPages}`;
+  next.className = "full-slide-image";
+  try {
+    await next.decode();
+  } catch {
+    if (request !== requestId) return;
+    currentPage = displayedPage;
+    updateControls();
+    return;
+  }
+  // A swipe or scrub may have selected a newer slide during decoding.
+  if (request !== requestId) return;
+  const previous = slideImage;
+  previous.removeAttribute("id");
+  previous.setAttribute("aria-hidden", "true");
+  next.id = "full-slide-image";
+  stage.replaceChildren(previous, next);
+  slideImage = next;
+  displayedPage = currentPage;
+  if (reducedMotion) {
+    previous.remove();
+  } else {
+    const timing = { duration: 560, easing: "cubic-bezier(.22,.75,.2,1)" };
+    previous.getAnimations().forEach(animation => animation.cancel());
+    previous.animate([
+      { transform: "none" },
+      { transform: `translateX(${-direction * 4}%) scale(.98)` }
+    ], timing).onfinish = () => previous.remove();
+    next.animate([
+      { opacity: 0, transform: `translateX(${direction * 7}%) scale(1.025)` },
+      { opacity: 1, transform: "none" }
+    ], timing);
+  }
   preloadPage((currentPage % totalPages) + 1);
   preloadPage(((currentPage - 2 + totalPages) % totalPages) + 1);
 }
@@ -35,8 +77,8 @@ document.addEventListener("keydown", (event) => {
 });
 
 let touchStartX = 0;
-slideImage.addEventListener("touchstart", (event) => { touchStartX = event.changedTouches[0].clientX; }, { passive: true });
-slideImage.addEventListener("touchend", (event) => {
+stage.addEventListener("touchstart", (event) => { touchStartX = event.changedTouches[0].clientX; }, { passive: true });
+stage.addEventListener("touchend", (event) => {
   const distance = event.changedTouches[0].clientX - touchStartX;
   if (Math.abs(distance) > 55) showPage(currentPage + (distance < 0 ? 1 : -1));
 }, { passive: true });
