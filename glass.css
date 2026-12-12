@@ -82,7 +82,11 @@ body::before {
     linear-gradient(0deg, rgb(7 18 22 / 84%), transparent 55%),
     linear-gradient(124deg, rgb(123 208 208 / 15%), transparent 49%, rgb(220 140 87 / 18%));
 }
-.hero-art-frame img { filter: grayscale(1) contrast(1.06); opacity: .94; }
+.hero-art-frame img { object-position: 50% 12%; filter: none; opacity: 1; }
+@media (max-width: 980px) {
+  .hero-art .float-card-top { top: 5%; }
+  .hero-art-frame img { object-position: 37% 12%; }
+}
 .hero-copy { max-width: min(64%, 900px); }
 .hero-copy h1 { font-size: clamp(66px, 8.4vw, 146px); line-height: .85; letter-spacing: -.085em; }
 .hero-copy h1 > * { display: block; }
@@ -349,6 +353,12 @@ section[id] { scroll-margin-top: 96px; }
   .hero { width: calc(100% - 16px); padding-inline: 22px; }
   .hero-copy { max-width: 100%; }
   .hero-copy h1 { font-size: clamp(43px, 13.2vw, 76px); }
+  .hero-art-frame img {
+    object-position: 51% top;
+    height: 87%;
+    mask-image: linear-gradient(black 75%, transparent);
+    -webkit-mask-image: linear-gradient(black 75%, transparent);
+  }
   .hero-art-overlay {
     background: linear-gradient(0deg, #07151b 1%, rgb(8 23 28 / 80%) 42%, rgb(10 23 28 / 5%) 84%),
       linear-gradient(125deg, rgb(95 164 167 / 12%), transparent 68%, rgb(224 162 119 / 15%));
