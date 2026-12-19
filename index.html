@@ -7,6 +7,7 @@
     <meta name="description" content="Ahmed Abdelkader — multidisciplinary creative professional portfolio." />
     <title>Ahmed Abdelkader — Creative Portfolio</title>
     <link rel="stylesheet" href="styles.css?v=hero-client-slide-20261211" />
+    <link rel="stylesheet" href="workshop.css?v=1" />
     <link rel="stylesheet" href="glass.css?v=cover-4" />
   </head>
   <body>
@@ -22,6 +23,7 @@
 
       <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
         <a href="#work" data-i18n="navWork">Selected work</a>
+        <a href="#ai-workshop">AI Workshop</a>
         <a href="#about" data-i18n="navAbout">About</a>
         <a href="#contact" data-i18n="navContact">Contact</a>
         <a class="nav-full-link" href="portfolio.html" aria-label="Open full portfolio">Full portfolio <span aria-hidden="true">↗</span></a>
@@ -111,6 +113,35 @@
         <div class="work-endcap reveal"><span>More work inside the archive</span><span class="endcap-arrow">↓</span><span>65 pages of visual experiments</span></div>
       </section>
 
+      <section class="section-pad" id="ai-workshop" aria-labelledby="ai-title">
+        <div class="section-heading reveal"><div>
+          <p class="eyebrow"><span class="eyebrow-line"></span>Visual experiments</p>
+          <h2 id="ai-title">AI <em>Workshop</em></h2>
+        </div></div>
+        <div class="ai-grid reveal">
+          <a class="ai-card" href="assets/ai-sports-1.webp" data-collection="sports" aria-haspopup="dialog">
+            <img loading="lazy" src="assets/ai-sports-1.webp" alt="" />
+            <span><strong>Sports</strong><small>10 images</small></span>
+            <span class="ai-open" aria-hidden="true">↗</span>
+          </a>
+          <a class="ai-card" href="assets/ai-saudi-5.webp" data-collection="saudi" aria-haspopup="dialog">
+            <img loading="lazy" src="assets/ai-saudi-5.webp" alt="" />
+            <span><strong>Saudi National Day</strong><small>5 images</small></span>
+            <span class="ai-open" aria-hidden="true">↗</span>
+          </a>
+          <a class="ai-card" href="assets/ai-makeup-5.webp" data-collection="makeup" aria-haspopup="dialog">
+            <img loading="lazy" src="assets/ai-makeup-5.webp" alt="" />
+            <span><strong>Makeup</strong><small>7 images</small></span>
+            <span class="ai-open" aria-hidden="true">↗</span>
+          </a>
+          <a class="ai-card" href="assets/ai-perfume-3.webp" data-collection="perfume" aria-haspopup="dialog">
+            <img loading="lazy" src="assets/ai-perfume-3.webp" alt="" />
+            <span><strong>Perfume</strong><small>4 images</small></span>
+            <span class="ai-open" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+
       <section class="approach-section section-pad">
         <div class="approach-card reveal" data-tilt>
           <div class="approach-copy"><p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="approachEyebrow">The approach</span></p><h2 data-i18n="approachTitle">Make the idea<br /><em>feel inevitable.</em></h2><p data-i18n="approachText">The best work is not decoration. It is a clear idea, translated with enough craft and character to stay with people.</p></div>
@@ -186,6 +217,16 @@
 
     <div class="modal" id="project-modal" aria-hidden="true"><div class="modal-backdrop" data-close-modal></div><div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" type="button" aria-label="Close project" data-close-modal>×</button><div class="modal-media"><img id="modal-image" src="" alt="" /><video id="modal-video" controls playsinline preload="metadata" aria-label="Project video"></video><span class="video-sequence" id="modal-video-sequence" aria-live="polite" hidden></span><div class="modal-progress"><span id="modal-progress-bar"></span></div></div><div class="modal-info"><div><p class="eyebrow"><span class="eyebrow-line"></span><span id="modal-category">Project</span></p><h2 id="modal-title">Project title</h2><p id="modal-description">Project description</p></div><div class="modal-controls"><button class="round-button" id="modal-prev" type="button" aria-label="Previous project">←</button><span id="modal-number">01 / 01</span><button class="round-button" id="modal-next" type="button" aria-label="Next project">→</button></div></div></div></div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <dialog id="ai-view" aria-labelledby="ai-name">
+      <div class="ai-bar"><strong id="ai-name"></strong><button type="button" aria-label="Close gallery" autofocus>×</button></div>
+      <img alt="" />
+      <div class="ai-bar">
+        <button type="button" aria-label="Previous image">←</button>
+        <span aria-live="polite"></span>
+        <button type="button" aria-label="Next image">→</button>
+      </div>
+    </dialog>
+    <script src="workshop.js?v=1"></script>
     <script src="script.js?v=video-poster-fix-1"></script>
   </body>
 </html>
