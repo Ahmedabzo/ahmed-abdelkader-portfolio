@@ -9,6 +9,14 @@
     <link rel="stylesheet" href="styles.css?v=hero-client-slide-20261211" />
     <link rel="stylesheet" href="workshop.css?v=1" />
     <link rel="stylesheet" href="glass.css?v=cover-4" />
+  <style>
+      .hero.motion {display:block;padding:0;min-height:0;background:#10212d}
+      .motion video {display:block;width:100%;aspect-ratio:12/5;height:auto}
+      .motion .intro {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+      .motion .hero-actions {display:flex;align-items:center;flex-wrap:nowrap;width:auto;margin:0;padding:14px 5%;gap:12px;background:#101d26}
+      .motion button {margin-inline-start:auto;justify-content:center;min-width:40px;width:40px;height:40px;padding:0;color:white;background:#213342;font-size:14px}
+      @media(max-width:650px){.motion .hero-actions {padding:10px;gap:6px}.motion .hero-actions a {width:auto;gap:5px;padding:8px;font-size:10px}.motion .hero-actions button{width:36px;min-width:36px}}
+    </style>
   </head>
   <body>
     <div class="noise" aria-hidden="true"></div>
@@ -37,25 +45,31 @@
     </header>
 
     <main>
-      <section class="hero section-pad" aria-labelledby="hero-title">
-        <div class="hero-copy reveal">
+      <section class="hero motion" aria-labelledby="hero-title">
+        <video id="services" autoplay muted playsinline loop poster="services-cover.jpg" src="services-cover.mp4" aria-label="Art direction, brand identity, campaigns, AI creative production and visual storytelling"></video>
+        <div class="intro">
           <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="eyebrow">Multidisciplinary creative professional</span></p>
           <h1 id="hero-title"><span data-i18n="heroLineOne">Creative</span> <em data-i18n="heroLineTwo">designer.</em></h1>
           <p class="hero-lede" data-i18n="heroLede">I shape visual identities, campaigns and creative experiences with a clear point of view.</p>
-          <div class="hero-actions">
+          </div>
+        <div class="hero-actions">
             <a class="button button-primary" href="#work"><span data-i18n="exploreWork">Explore the work</span><span class="button-arrow">↗</span></a>
             <a class="button button-ghost" href="#client-portal"><span data-i18n="startProject">Start a project</span><span class="button-arrow">↗</span></a>
-          </div>
+          <button type="button" id="motion-toggle" class="button" aria-controls="services" aria-label="Play">▶</button>
         </div>
-
-        <div class="hero-art reveal reveal-delay" data-tilt>
-          <div class="hero-art-frame">
-            <img src="assets/cover-profile.jpg" alt="Black-and-white side profile of Ahmed Abdelkader" fetchpriority="high" />
-            <div class="hero-art-overlay"></div>
-            <div class="hero-art-caption"><span>01 / 09</span><strong>Creative design<br /><span data-i18n="heroCaption">from brief to signature frame.</span></strong></div>
-          </div>
-          <div class="float-card float-card-top"><span class="float-label">CURRENT MODE</span><strong>Design<br /><i>+ craft</i></strong><span class="float-spark">✦</span></div>
-        </div>
+        <script>
+          (() => {
+            const v=document.getElementById('services'), b=document.getElementById('motion-toggle');
+            if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.autoplay=false;v.pause()}
+            function sync(){
+              b.textContent=v.paused?'▶':'Ⅱ';
+              b.setAttribute('aria-label',document.documentElement.dir==='rtl'?(v.paused?'تشغيل':'إيقاف مؤقت'):(v.paused?'Play':'Pause'));
+            }
+            v.onplay=v.onpause=sync;
+            b.onclick=()=>v.paused?v.play().catch(sync):v.pause();
+            sync();
+          })();
+        </script>
       </section>
 
       <section class="client-slide section-pad reveal" aria-label="Selected clients">
