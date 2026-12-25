@@ -10,12 +10,10 @@
     <link rel="stylesheet" href="workshop.css?v=1" />
     <link rel="stylesheet" href="glass.css?v=cover-4" />
   <style>
-      .hero.motion {display:block;padding:0;min-height:0;background:#10212d}
-      .motion video {display:block;width:100%;aspect-ratio:12/5;height:auto}
-      .motion .intro {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-      .motion .hero-actions {display:flex;align-items:center;flex-wrap:nowrap;width:auto;margin:0;padding:14px 5%;gap:12px;background:#101d26}
-      .motion button {margin-inline-start:auto;justify-content:center;min-width:40px;width:40px;height:40px;padding:0;color:white;background:#213342;font-size:14px}
-      @media(max-width:650px){.motion .hero-actions {padding:10px;gap:6px}.motion .hero-actions a {width:auto;gap:5px;padding:8px;font-size:10px}.motion .hero-actions button{width:36px;min-width:36px}}
+      .brand {width:144px; min-width:0; flex-shrink:0; aspect-ratio:3; overflow:hidden; position:relative; background:transparent; border:0; box-shadow:none}
+      .brand img {position:absolute; width:130%; filter:brightness(0) invert(1); max-width:none; height:auto; left:50%; top:50%; transform:translate(-50%,-50%)}
+      @media(max-width:1050px){.site-header .brand{width:116px}}
+      @media(max-width:480px){.site-header .brand{width:100px; min-height:36px}}
     </style>
   </head>
   <body>
@@ -26,7 +24,7 @@
 
     <header class="site-header">
       <a class="brand" href="#top">
-        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><span>Home</span>
+        <img src="studio-logo.png" alt="Abdelkader Studio — Home" width="4500" height="4501">
       </a>
 
       <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
@@ -45,31 +43,25 @@
     </header>
 
     <main>
-      <section class="hero motion" aria-labelledby="hero-title">
-        <video id="services" autoplay muted playsinline loop poster="services-cover.jpg" src="services-cover.mp4" aria-label="Art direction, brand identity, campaigns, AI creative production and visual storytelling"></video>
-        <div class="intro">
+      <section class="hero section-pad" aria-labelledby="hero-title">
+        <div class="hero-copy reveal">
           <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="eyebrow">Multidisciplinary creative professional</span></p>
           <h1 id="hero-title"><span data-i18n="heroLineOne">Creative</span> <em data-i18n="heroLineTwo">designer.</em></h1>
           <p class="hero-lede" data-i18n="heroLede">I shape visual identities, campaigns and creative experiences with a clear point of view.</p>
-          </div>
-        <div class="hero-actions">
+          <div class="hero-actions">
             <a class="button button-primary" href="#work"><span data-i18n="exploreWork">Explore the work</span><span class="button-arrow">↗</span></a>
             <a class="button button-ghost" href="#client-portal"><span data-i18n="startProject">Start a project</span><span class="button-arrow">↗</span></a>
-          <button type="button" id="motion-toggle" class="button" aria-controls="services" aria-label="Play">▶</button>
+          </div>
         </div>
-        <script>
-          (() => {
-            const v=document.getElementById('services'), b=document.getElementById('motion-toggle');
-            if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.autoplay=false;v.pause()}
-            function sync(){
-              b.textContent=v.paused?'▶':'Ⅱ';
-              b.setAttribute('aria-label',document.documentElement.dir==='rtl'?(v.paused?'تشغيل':'إيقاف مؤقت'):(v.paused?'Play':'Pause'));
-            }
-            v.onplay=v.onpause=sync;
-            b.onclick=()=>v.paused?v.play().catch(sync):v.pause();
-            sync();
-          })();
-        </script>
+
+        <div class="hero-art reveal reveal-delay" data-tilt>
+          <div class="hero-art-frame">
+            <img src="assets/cover-profile.jpg" alt="Black-and-white side profile of Ahmed Abdelkader" fetchpriority="high" />
+            <div class="hero-art-overlay"></div>
+            <div class="hero-art-caption"><span>01 / 09</span><strong>Creative design<br /><span data-i18n="heroCaption">from brief to signature frame.</span></strong></div>
+          </div>
+          <div class="float-card float-card-top"><span class="float-label">CURRENT MODE</span><strong>Design<br /><i>+ craft</i></strong><span class="float-spark">✦</span></div>
+        </div>
       </section>
 
       <section class="client-slide section-pad reveal" aria-label="Selected clients">
@@ -227,7 +219,7 @@
       </section>
     </main>
 
-    <footer class="site-footer section-pad"><div class="footer-top"><a class="brand" href="#top"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><span>Home</span></a><p data-i18n="footerLine">Good ideas deserve a strong visual life.</p><a class="back-top" href="#top">Back to top <span>↑</span></a></div><div class="footer-bottom"><span>© 2026 Ahmed Abdelkader</span><span>Creative direction · Design · AI</span><span>Built for the next brief.</span></div></footer>
+    <footer class="site-footer section-pad"><div class="footer-top"><a class="brand" href="#top"><img src="studio-logo.png" alt="Abdelkader Studio — Home" width="4500" height="4501"></a><p data-i18n="footerLine">Good ideas deserve a strong visual life.</p><a class="back-top" href="#top">Back to top <span>↑</span></a></div><div class="footer-bottom"><span>© 2026 Ahmed Abdelkader</span><span>Creative direction · Design · AI</span><span>Built for the next brief.</span></div></footer>
 
     <div class="modal" id="project-modal" aria-hidden="true"><div class="modal-backdrop" data-close-modal></div><div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" type="button" aria-label="Close project" data-close-modal>×</button><div class="modal-media"><img id="modal-image" src="" alt="" /><video id="modal-video" controls playsinline preload="metadata" aria-label="Project video"></video><span class="video-sequence" id="modal-video-sequence" aria-live="polite" hidden></span><div class="modal-progress"><span id="modal-progress-bar"></span></div></div><div class="modal-info"><div><p class="eyebrow"><span class="eyebrow-line"></span><span id="modal-category">Project</span></p><h2 id="modal-title">Project title</h2><p id="modal-description">Project description</p></div><div class="modal-controls"><button class="round-button" id="modal-prev" type="button" aria-label="Previous project">←</button><span id="modal-number">01 / 01</span><button class="round-button" id="modal-next" type="button" aria-label="Next project">→</button></div></div></div></div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
